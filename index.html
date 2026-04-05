@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Love 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Verdana", sans-serif;
+      text-align: center;
+      background: linear-gradient(to right, #ff4e50, #f9d423);
+      overflow: hidden;
+      color: white;
+    }
+
+    h1 {
+      margin-top: 40px;
+      font-size: 55px;
+      text-shadow: 2px 2px 10px black;
+      animation: glow 1.5s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px pink, 0 0 20px red; }
+      to { text-shadow: 0 0 20px white, 0 0 40px pink; }
+    }
+
+    h2 {
+      font-size: 28px;
+      margin-top: 10px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 30px;
+      margin: 30px auto;
+      width: 80%;
+      border-radius: 20px;
+      box-shadow: 0px 0px 25px rgba(0,0,0,0.3);
+    }
+
+    p {
+      font-size: 20px;
+      line-height: 1.7;
+    }
+
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 15px;
+      background: #ff1744;
+      color: white;
+      cursor: pointer;
+      margin-top: 20px;
+      box-shadow: 0px 5px 10px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff0040;
+      transform: scale(1.05);
+    }
+
+    #secret {
+      display: none;
+      margin-top: 20px;
+      font-size: 24px;
+      color: yellow;
+      font-weight: bold;
+      animation: pop 0.8s infinite alternate;
+    }
+
+    @keyframes pop {
+      from { transform: scale(1); }
+      to { transform: scale(1.1); }
+    }
+
+    /* Floating Hearts */
+    .heart {
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      background: red;
+      transform: rotate(45deg);
+      animation: floatUp 6s linear infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -12px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -12px;
+      top: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) rotate(45deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) rotate(45deg);
+        opacity: 0;
+      }
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 20px;
+      font-size: 18px;
+      text-shadow: 1px 1px 5px black;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>💖 For My Love 💖</h1>
+  <h2>✨ You are My Happiness ✨</h2>
+
+  <div class="card">
+    <p>
+      Hey Love 😍,<br><br>
+      Nee en life la vandhathula irundhu...  
+      everything became beautiful 💕<br><br>
+      Un smile paatha mattum pothum,  
+      enaku full day happy-a irukum 😘<br><br>
+      Nee illama en life incomplete ❤️✨
+    </p>
+
+    <button onclick="showLove()">Click Here 💌</button>
+
+    <p id="secret">💍 I Love You So Much ❤️ Forever 💖</p>
+  </div>
+
+  <footer>
+    Made with ❤️ just for you 😘
+  </footer>
+
+  <!-- Background Music -->
+  <audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mp3">
+  </audio>
+
+  <script>
+    function showLove() {
+      document.getElementById("secret").style.display = "block";
+    }
+
+    // Floating Hearts Generator
+    for (let i = 0; i < 30; i++) {
+      let heart = document.createElement("div");
+      heart.className = "heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      heart.style.opacity = Math.random();
+      heart.style.width = heart.style.height = (Math.random() * 20 + 15) + "px";
+      document.body.appendChild(heart);
+    }
+  </script>
+
+</body>
+</html>
